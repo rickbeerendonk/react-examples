@@ -1,3 +1,4 @@
 .greeting {
-  color: #d676ff;
+  /* Contrast of at least 4.5:1 on white (WCAG AA) */
+  color: #b4009e;
 }

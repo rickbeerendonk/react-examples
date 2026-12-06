@@ -1,24 +1,21 @@
 /*! European Union Public License version 1.2 !*/
 /*! Copyright © 2025 Rick Beerendonk          !*/
 
+import { fn } from 'storybook/test';
+
+import preview from '../../.storybook/preview';
 import EditBox from './EditBox';
 
-// Default export: Story metadata
-export default {
+const meta = preview.meta({
   title: 'Components/EditBox',
-
   component: EditBox,
-
-  // tags: Enable auto-generated documentation
   tags: ['autodocs']
-};
+});
 
-// Stories using CSF3 (Component Story Format 3.0)
-
-// Story: EditBox with an initial value
-export const WithValue = {
-  // args: Props to pass to the component
+// fn(): a spy; each call shows in the Actions panel
+export const WithValue = meta.story({
   args: {
-    value: 'Storybook'
+    value: 'Storybook',
+    onChange: fn()
   }
-};
+});

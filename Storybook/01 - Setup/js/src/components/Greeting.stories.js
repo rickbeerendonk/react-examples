@@ -1,31 +1,23 @@
 /*! European Union Public License version 1.2 !*/
 /*! Copyright © 2025 Rick Beerendonk          !*/
 
+import preview from '../../.storybook/preview';
 import Greeting from './Greeting';
 
-// Default export: Story metadata
-export default {
+// 1. meta: the component that all stories in this file show
+const meta = preview.meta({
   title: 'Components/Greeting',
-
   component: Greeting,
-
-  // tags: Enable auto-generated documentation
+  // Adds a Docs page with a props table
   tags: ['autodocs']
-};
+});
 
-// Stories using CSF3 (Component Story Format 3.0)
-
-// Story: Greeting with a name prop
-export const WithName = {
-  // args: Props to pass to the component
+// 2. A story: the component with one set of props (args)
+export const WithName = meta.story({
   args: {
     name: 'Storybook'
   }
-};
+});
 
-// Story: Greeting without a name
-export const WithoutName = {
-  args: {
-    // Empty args object - name will be undefined
-  }
-};
+// 3. Without a name, Greeting renders nothing
+export const WithoutName = meta.story({});

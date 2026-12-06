@@ -2,7 +2,12 @@
 /*! Copyright © 2017 Rick Beerendonk          !*/
 
 export function EditBox({ onChange, value }) {
-  return <input onChange={e => onChange(e.target.value)} value={value} />;
+  // The label gives the input an accessible name
+  return (
+    <label>
+      Name: <input onChange={e => onChange(e.target.value)} value={value} />
+    </label>
+  );
 }
 
 export default EditBox;
