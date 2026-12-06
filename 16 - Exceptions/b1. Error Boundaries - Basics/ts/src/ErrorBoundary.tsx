@@ -21,12 +21,13 @@ interface ErrorBoundaryProps {
 class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
+    // 1. No error yet: render the children
     this.state = { error: null };
   }
 
   static getDerivedStateFromError(error: Error) {
+    // 2. A child threw: store the error
     // Called during "render" phase: No side-effects are allowed.
-    // Use to render a fallback UI (setState -> render()).
     // See: https://github.com/reactjs/reactjs.org/pull/1223/files
 
     return { error };
@@ -45,6 +46,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   }
 
   render() {
+    // 3. After an error: the fallback instead of the children
     if (this.state.error) {
       return (
         <div style={{ color: 'red' }}>
@@ -54,6 +56,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       );
     }
 
+    // 4. No error: the children, unchanged
     return this.props.children;
   }
 }

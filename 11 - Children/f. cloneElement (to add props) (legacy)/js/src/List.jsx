@@ -6,13 +6,14 @@ import { Children, cloneElement } from 'react';
 function List(props) {
   return (
     <ul>
+      {/* 1. Walk over the children */}
       {Children.map(props.children, (child, i) => (
         <li key={i}>
           {child.props.greet
-            ? child
-            : // child is readonly.
-              // To changes props/children on the child, use cloneElement.
-              // New props (2nd argument) will overwrite existing props.
+            ? // 2. A child with its own greet stays as it is
+              child
+            : // 3. A child is read-only: clone it to change its props.
+              //    New props (2nd argument) overwrite existing props.
               cloneElement(child, { greet: props.greet })}
         </li>
       ))}

@@ -1,47 +1,39 @@
 /*! European Union Public License version 1.2 !*/
 /*! Copyright © 2025 Rick Beerendonk          !*/
 
-import { useState, useOptimistic } from 'react';
+import { startTransition, useOptimistic, useState } from 'react';
 
-import { delay, saveCommentToServer } from './utils/index.js';
+import { saveCommentToServer } from './utils/index.js';
 
 export default function Comments({ initialComments }) {
-  // 1. Regular state - the actual/confirmed data from server
+  // 1. Confirmed: the comments the server has saved
   const [comments, setComments] = useState(initialComments);
 
-  // 2. useOptimistic hook returns:
-  //    - optimisticComments: state to render (includes pending updates)
-  //    - addOptimisticComment: function to add optimistic update
+  // 2. Optimistic: the confirmed comments plus the ones still being saved
   const [optimisticComments, addOptimisticComment] = useOptimistic(
-    comments, // Current state (source of truth)
-    (state, newComment) => [...state, { text: newComment, sending: true }] // Optimistic update function
+    comments,
+    (state, newComment) => [...state, { text: newComment, sending: true }]
   );
 
-  // Note: Using form action={handleSubmit} (not onSubmit) automatically provides FormData
-  // instead of the event object. This is React's newer pattern for simple form submission.
-  // Controlled components are still valuable for real-time validation, complex interactions,
-  // or when you need to track input state during typing. You can even combine both!
+  // A function passed to the action prop of a form is an Action:
+  // React calls it inside a transition and passes the FormData of the form.
   async function handleSubmit(formData) {
     const newComment = formData.get('comment');
 
-    // 3. Immediately add optimistic update (UI updates instantly)
+    // 3. Show the comment now, for as long as this Action runs
     addOptimisticComment(newComment);
 
     try {
-      // 4. Send to server (async operation)
+      // 4. The server needs 2 seconds
       const savedComment = await saveCommentToServer(newComment);
 
-      // 5. On success: update actual state with server response (optimistic state auto-syncs)
-      setComments([...comments, savedComment]);
+      // 5. Saved: add the comment of the server to the confirmed comments
+      startTransition(() => {
+        setComments(prev => [...prev, savedComment]);
+      });
     } catch {
-      // 6. On failure: optimistic update needs manual rollback
+      // 6. Failed: only tell the user, React drops the optimistic comment
       alert('Failed to save comment');
-    } finally {
-      // Uncommented to show when addOptimisticComment
-      // does the internal rollback
-      //console.log('Before delay in finally');
-      //await delay(3000);
-      //console.log('Finished delay in finally');
     }
   }
 
@@ -50,11 +42,11 @@ export default function Comments({ initialComments }) {
       <input name="comment" placeholder="Write a comment..." />
       <button type="submit">Send</button>
       <ul>
-        {/* 7. Render optimistic state (not actual state) */}
+        {/* 7. Render the optimistic list, not the confirmed one */}
         {optimisticComments.map((comment, i) => (
+          // 8. sending is set only on a comment that is not confirmed yet
           <li key={i} style={{ opacity: comment.sending ? 0.5 : 1 }}>
             {comment.text}
-            {/* Visual feedback: pending items shown dimmed */}
           </li>
         ))}
       </ul>

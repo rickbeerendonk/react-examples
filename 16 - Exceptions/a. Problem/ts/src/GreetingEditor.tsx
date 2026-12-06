@@ -19,11 +19,13 @@ function GreetingEditor() {
   });
 
   useEffect(function EffectError() {
+    // 1. Effect: throws after React has updated the screen
     if (name === 'effectError') {
       throw new Error('effectError');
     }
 
     return () => {
+      // 2. Cleanup: throws before the next Effect runs
       if (name === 'cleanEffectError') {
         throw new Error('cleanEffectError');
       }
@@ -35,6 +37,7 @@ function GreetingEditor() {
     setName(e.target.value);
   }
 
+  // 3. Render: throws while React calls the component
   if (name === 'renderException') {
     throw new Error('render exception');
   }

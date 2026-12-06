@@ -33,6 +33,6 @@ export async function deleteCommentFromServer(id: number): Promise<void> {
 
   // Simulate occasional failures (every 3rd request fails)
   if (requestCount % 3 === 0) {
-    throw new Error('Server error: Failed to delete comment');
+    throw new Error(`Server error: Failed to delete comment ${id}`);
   }
 }

@@ -35,16 +35,16 @@ export default function Comments({ initialComments }: CommentsProps) {
 
     const tempId = -Date.now();
 
-    // Add optimistic item immediately
+    // 1. Show the comment now, under a temporary id
     setComments(prev => [...prev, { text, id: tempId, sending: true }]);
     formRef.current?.reset();
 
     try {
       const saved = await saveCommentToServer(text);
-      // Replace temp item with saved item
+      // 2. Saved: replace the temporary comment with the saved one
       setComments(prev => prev.map(c => (c.id === tempId ? { ...saved } : c)));
     } catch {
-      // Remove temp item on error
+      // 3. Failed: remove the temporary comment yourself
       setComments(prev => prev.filter(c => c.id !== tempId));
       alert('Failed to save comment');
     }

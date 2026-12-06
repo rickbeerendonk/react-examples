@@ -4,9 +4,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
 function GreetingEditor() {
-  const inputRef = useRef();
+  // 1. An empty box: { current: null }
+  const inputRef = useRef(null);
   const [name, setName] = useState('World');
 
+  // 3. After the commit, before the paint: select the text
   useLayoutEffect(() => inputRef.current.select(), [] /* Only run on mount */);
 
   function handleChange(e) {
@@ -15,6 +17,7 @@ function GreetingEditor() {
 
   return (
     <>
+      {/* 2. React puts the <input> node in the box */}
       <input onChange={handleChange} ref={inputRef} value={name} />
       {name && <h1>Hello {name}!</h1>}
     </>
