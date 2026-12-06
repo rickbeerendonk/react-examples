@@ -2,7 +2,7 @@
 /*! Copyright © 2020 Rick Beerendonk          !*/
 
 export default function App() {
-  const names = new Set(['A', 'B', 'C']);
+  const names = new Set(['Anna', 'Ben', 'Clara']);
 
   return (
     <>

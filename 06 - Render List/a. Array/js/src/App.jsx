@@ -2,7 +2,7 @@
 /*! Copyright © 2019 Rick Beerendonk          !*/
 
 export default function App() {
-  const names = ['Alexandra', 'Benjamin', 'Charlotte'];
+  const names = ['Anna', 'Ben', 'Clara'];
 
   return (
     <>

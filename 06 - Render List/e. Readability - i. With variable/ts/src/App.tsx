@@ -2,7 +2,7 @@
 /*! Copyright © 2022 Rick Beerendonk          !*/
 
 export default function App() {
-  const names = ['Alexandra', 'Benjamin', 'Charlotte'];
+  const names = ['Anna', 'Ben', 'Clara'];
 
   let nameListItems = new Array<React.JSX.Element>();
   for (const name of names) {
