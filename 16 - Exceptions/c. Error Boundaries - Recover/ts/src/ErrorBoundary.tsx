@@ -11,7 +11,7 @@ interface Error {
 }
 
 interface ErrorBoundaryState {
-  error: Error;
+  error: Error | null;
 }
 
 interface ErrorBoundaryProps {
